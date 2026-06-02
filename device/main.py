@@ -176,10 +176,11 @@ def build_widget(parent, cfg):
         widget_registry[widget_id] = {"type": widget_type, "cfg": cfg, "label": label}
 
     elif widget_type in ("named_label_s", "named_label_l"):
-        name_offset = 36 if size == "s" else 60
-        name_color  = resolve_color(cfg.get("name_color"), "border")
-        make_label(parent, x, y, cfg.get("name", ""), name_color, font)
-        label = make_label(parent, x + name_offset, y, "--", color, font)
+        name_color = resolve_color(cfg.get("name_color"), "border")
+        name       = cfg.get("name", "")
+        name_label = make_label(parent, x, y, name, name_color, font)
+        parent.update_layout()
+        label = make_label(parent, x + name_label.get_content_width() + 5, y, "--", color, font)
         widget_registry[widget_id] = {"type": widget_type, "cfg": cfg, "label": label}
 
     elif widget_type == "bar":
